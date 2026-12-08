@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Дневник курса · Flask</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main>
+        <header class="intro">
+            <div class="intro-copy">
+                <h1>Дневник курса Flask</h1>
+                <p>Прогресс практических занятий, домашние задания и заметки по темам.</p>
+            </div>
+            <figure>
+                <img src="{{ url_for('static', filename='saturn.jpg') }}" width="1800" height="1011"
+                     alt="Подсвеченные Солнцем кольца Сатурна на снимке «Кассини»">
+                <figcaption><a href="https://science.nasa.gov/svs/the-day-the-earth-smiled-101/">Снимок «Кассини» · NASA / JPL-Caltech / Space Science Institute</a></figcaption>
+            </figure>
+        </header>
+        <section aria-labelledby="progress-heading">
+            <h2 id="progress-heading">Прогресс по темам</h2>
+            <div class="table-scroll" role="region" aria-label="Таблица прогресса по восьми темам" tabindex="0">
+                <table>
+                    <thead>
+                        <tr>
+                            {% for topic in topics %}
+                            <th scope="col"{% if loop.index <= 2 %} class="is-filled"{% endif %}>{{ topic }}</th>
+                            {% endfor %}
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for label, values in progress_rows %}
+                        {% set row_number = loop.index %}
+                        <tr>
+                            {% for topic in topics %}
+                            <td aria-describedby="metric-{{ row_number }}">
+                                {% if loop.first %}<span class="metric" id="metric-{{ row_number }}">{{ label }}</span>{% endif %}
+                                {% if loop.index0 < values | length %}
+                                    {% if row_number <= 2 %}<strong>{{ values[loop.index0] }}</strong>
+                                    {% else %}{{ values[loop.index0] }}{% endif %}
+                                {% endif %}
+                            </td>
+                            {% endfor %}
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
